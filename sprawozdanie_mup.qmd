@@ -28,7 +28,7 @@ jupyter: python3
 
 # Cel projektu
 Pytaniem badawczym postawionym na początku projektu było: "Jak kierunek początkowego impulsu wpływa na propagację zaburzenia
-powierzchni wody i amplitudę fali?". W tym celu sprawdzona została zmiana amplitudy odpowiedzi tafli wody w zależności od kąta początkowego zaburzenia. Dodatkowo sprawdzono zbieżność czasową i przestrzenną symulacji. Do wykonania projektu wykorzystano pakiet PyMPDATA, oraz dwuwymiarowe równania płąskiej wody.
+powierzchni wody i amplitudę fali?". W tym celu sprawdzona została zmiana amplitudy odpowiedzi tafli wody w zależności od kąta początkowego zaburzenia. Dodatkowo sprawdzono zbieżność czasową i przestrzenną symulacji. Do wykonania projektu wykorzystano pakiet PyMPDATA oraz dwuwymiarowe równania płytkiej wody.
 
 ```{python}
 import numpy as np
@@ -173,7 +173,7 @@ $$
 d_{new} = A\exp{(-\frac{(x - x_0 - d\tan{\theta})^2}{2\sigma_x^2} - \frac{(y - y_0)^2}{2\sigma_y^2})},
 $$
 
-i potem: $d = 0.5d + 0.5d_{new}$, gdzie $d$ bylo nadpisywane dla każdej iteracji.
+i potem: $d = 0.5d + 0.5d_{new}$, gdzie $d$ było nadpisywane dla każdej iteracji.
 Po obliczeniu kształtu początkowego impulsu nadano mu również początkowe pędy: $uh = hU_0\frac{d}{A}\cos{\theta}$, $vh = hU_0\frac{d}{A}\sin{\theta}$. Profile początkowego zaburzenia powierzchni wody wzdłuż osi \(x\), dla poszczególnych kątów impulsu, przedstawiono na wykresach.
 ```{python}
 #| fig-width: 7
@@ -359,6 +359,12 @@ for dx in dx_tab:
     h = np.max(outputs_dxN[dx]["h"][:])
     max_amp_dxN[dx] = h - h0
 
+
+#| fig-width: 14
+#| fig-height: 5
+#| out-width: 100%
+#| fig-align: center
+
 fig, axes = plt.subplots(1, 2, figsize=(14, 5))
 
 axes[0].plot(dt_tab, [max_amp_dtnt[dt] for dt in dt_tab], marker='o', label='Wyniki dla kolejnych kroków')
@@ -371,7 +377,7 @@ axes[0].scatter(
     zorder=3,
     label='Krok czasowy z analizy głównej (dt=0.05)'
 )
-axes[0].set_xlabel('Krok czasowy [s]')
+axes[0].set_xlabel('Krok czasowy')
 axes[0].set_ylabel('Maksymalna amplituda zaburzeń')
 axes[0].set_title('Zbieżność czasowa')
 axes[0].set_xscale('log')
