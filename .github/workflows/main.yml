@@ -1,16 +1,23 @@
-name: euler_test
+name: projekt sprawozdanie
 on: push
 jobs:
-  main: 
-    runs-on: ubuntu-latest 
+  main:
+    runs-on: ubuntu-latest
     steps:
-      - run: pip install nbformat nbclient ipykernel
       - uses: actions/checkout@v7
-      - uses: quarto-dev/quarto-actions/setup@v2
+      - name: Install Python dependencies
+        run: |
+          pip install nbformat nbclient ipykernel PyMPDATA numpy matplotlib open_atmos_jupyter_utils
+      - name: Setup Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
         with:
-          tinytex: True
-      - run: quarto render euler.ipynb --execute --to pdf
-      - uses: actions/upload-artifact@v7
+          tinytex: true
+      - name: Render PDF
+        run: quarto render sprawozdanie_mup.qmd --execute --to pdf --output sprawozdanie.pdf
+      - name: Upload PDF
+        uses: actions/upload-artifact@v7
         with:
-          path: euler.pdf
+          name: sprawozdanie
+          path: sprawozdanie.pdf
+          if-no-files-found: error
           archive: false
