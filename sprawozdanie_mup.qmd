@@ -34,6 +34,7 @@ powierzchni wody i amplitudę fali?". W tym celu sprawdzona została zmiana ampl
 import numpy as np
 import matplotlib.pyplot as plt
 from open_atmos_jupyter_utils import show_anim
+from matplotlib.ticker import NullFormatter
 
 from PyMPDATA import ScalarField, Solver, Stepper, VectorField, Options, boundary_conditions
 
@@ -405,12 +406,16 @@ axes[1].set_title('Zbieżność przestrzenna')
 axes[1].set_xscale('log')
 axes[1].legend()
 
-axes[1].set_xticks([5, 2, 1, 0.5, 0.25, 0.2])
+axes[1].set_xscale('log')
+axes[1].legend()
+
+axes[1].set_xticks(dx_tab)
 axes[1].set_xticklabels(
-    ['5', '2', '1', '0.5', '0.25', '0.2'],
-    fontsize=8,
-    ha='right'
+    [str(dx) for dx in dx_tab],
+    fontsize=8
 )
+
+axes[1].xaxis.set_minor_formatter(NullFormatter())
 
 fig.tight_layout()
 plt.show()
